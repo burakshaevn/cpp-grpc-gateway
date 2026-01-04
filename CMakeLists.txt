@@ -12,6 +12,6 @@ install(TARGETS cpp-grpc-gateway
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
-add_subdirectory(gateway/gateway)
-add_subdirectory(server/server)
-add_subdirectory(client/client)
+add_subdirectory(gateway)
+add_subdirectory(server)
+add_subdirectory(client)
