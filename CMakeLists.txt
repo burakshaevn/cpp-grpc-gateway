@@ -5,13 +5,15 @@ project(cpp-grpc-gateway LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(cpp-grpc-gateway main.cpp)
+find_package(Protobuf REQUIRED)
+find_package(gRPC CONFIG REQUIRED)
 
-include(GNUInstallDirs)
-install(TARGETS cpp-grpc-gateway
-    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-)
-add_subdirectory(gateway/gateway)
-add_subdirectory(server/server)
-add_subdirectory(client/client)
+add_subdirectory(proto)
+add_subdirectory(gateway)
+add_subdirectory(server)
+add_subdirectory(client)
+
+# Launcher: runs server, gateway, client in separate console windows
+add_executable(cpp-grpc-gateway main.cpp)
+target_link_libraries(cpp-grpc-gateway PRIVATE)
+add_dependencies(cpp-grpc-gateway server gateway client)
