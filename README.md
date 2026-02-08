@@ -1,8 +1,8 @@
 # gRPC транслятор: Клиент → Шлюз ApiGateway → Сервер
 
-![C++](https://img.shields.io/badge/C++-00599C?logo=cplusplus&logoColor=white)
-![gRPC](https://img.shields.io/badge/gRPC-3C7BC2?logo=grpc&logoColor=white)
-![CMake](https://img.shields.io/badge/CMake-064F8C?logo=cmake&logoColor=white)
+![C++](https://img.shields.io/badge/C++17-00599C?logo=cplusplus&logoColor=white)
+![gRPC](https://img.shields.io/badge/gRPC-3C7BC2?logo=googlegrpc&logoColor=white)
+![CMake](https://img.shields.io/badge/CMake-064F8C?logo=cmakebuildsystem&logoColor=white)
 
 ## Описание
 Консольное приложение, которое демонстрирует возможность добавления **промежуточного шлюза (gateway)** между клиентом и сервером с помощью **gRPC** в C++17. Клиент отправляет сообщения → шлюз их принимает и пересылает → сервер их получает и выводит в консоль.
@@ -54,9 +54,10 @@ cpp-grpc-gateway/
 * CMake 3.16+
 * gRPC
 
-1. Установка gRPC с vcpkg
+1. Установка с помощью vcpkg
 ```bash
-vcpkg install grpc:x64-windows
+.\vcpkg.exe install protobuf protobuf:x64-windows
+.\vcpkg.exe install grpc:x64-windows
 .\vcpkg integrate install
 ```
 
